@@ -1,0 +1,19 @@
+CREATE DATABASE grievance_db;
+USE grievance_db;
+
+-- Users table (student/staff login)
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100),
+    password VARCHAR(100),
+    role ENUM('student','staff')
+);
+
+-- Complaints table
+CREATE TABLE complaints (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_name VARCHAR(100),
+    subject VARCHAR(200),
+    description TEXT,
+    status ENUM('Pending','Resolved') DEFAULT 'Pending'
+);
